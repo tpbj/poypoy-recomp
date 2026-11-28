@@ -1,0 +1,90 @@
+# Poy Poy (USA, SLUS-00486): the one configuration file read by the
+# recompiler (when generated/ is regenerated), by the build, and by the game
+# program at run time. The copy shipped to players is this file without the
+# developer-only `disc` line (packaging/release/game.toml, kept in step by
+# scripts/sync_release_config.sh).
+
+[game]
+name = "PoyPoy"
+id = "SLUS-00486"
+players = 4
+exe = "disc/SLUS_004.86"
+# Developer's own game data, relative to this file: disc/poypoy.cue with
+# poypoy.bin beside it (the disc/ folder is ignored by git; see
+# docs/BUILDING.md). Players never need this line.
+disc = "disc/poypoy.cue"
+load_address = "0x80010000"
+entry_pc = "0x8005832C"
+text_size = "0x0008E000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "poypoy.bin"
+cue_name = "poypoy.cue"
+boot_exe = "SLUS_004.86"
+known_sizes = [274497216]
+known_md5 = [
+  "5c1d3783eec9e43d6ca277ae643f333f",
+]
+known_sha1 = [
+  "a8afa738bc4772b921a09572baf020476864d694",
+]
+known_crc32 = [
+  "4944fdae",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+# Hook sites for the optional game changes (mods/src/poypoy_revival.c, docs/MODS.md).
+# Each emits one early-out call that does nothing unless the mod is enabled.
+#   0x8004B21C: after match start has filled the per-player button rows
+#   0x80011D58: before the main ordering table is sent to the GPU each frame
+#   0x8002985C: Player_Update, just before the action-state handler is called
+#               (held word in $s0, newly-pressed word in $s1; "Easier dive")
+mod_instruction_sites = ["0x8004B21C", "0x80011D58", "0x8002985C"]
+
+[runtime]
+window_title = "Poy Poy"
+memcard_dir = "saves"
+overlay_cache = true
+# Ordinary-PC-game presentation (docs/ARCHITECTURE.md): a plain start
+# screen and pause menu, fullscreen by default, no console wording, host
+# hotkeys on the keyboard only. PSX_STANDALONE=0 in the environment shows the
+# full framework UI again for development.
+standalone = true
+# The game data shipped beside the program (never in git): this file, or any
+# .chd / .cue in its folder. Relative to the executable's folder.
+game_data = "gamedata/poypoy.chd"
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+# Poy Poy decodes only digital pads (id 0x41) on a direct port and on multitap
+# slots; an analog pad (id 0x73) is treated as "no controller". lock_mode pins
+# every seat to digital, disables the Analog toggle and the DualShock-on-tap
+# option. 3 and 4 players need the multitap, which the manual puts in port 1
+# (controllers in 1-A .. 1-D). With one or two controllers the tap is harmless:
+# P1 = pad A, P2 = pad B. `multitap = false` in settings.toml gives two
+# plain ports.
+[controller]
+# The game reads Select (camera) and Select + Start (back to title) itself:
+# no host shortcut may sit on a Select combination.
+select_shortcuts = false
+default_mode = "digital"
+p2_mode = "digital"
+lock_mode = true
+multitap = true
+multitap_port = 1
+multitap_analog = false
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "2b4772a43f0d748d97c0e32962cc2b791d34288c09d242f9997f91af5bcb4b26"

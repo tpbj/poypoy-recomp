@@ -1,0 +1,11 @@
+# generous-wide  character id 0  (J = plain jump, Dnn = dive state nn, - = nothing)
+# offset = guest frames from the direction press to the jump press (negative = jump first)
+facing -> press        par  -12  -10   -8   -6   -4   -2    0    2    4    6    8   10   12   14   16   18   20
+up -> up (0)            0     J    J    J  D16  D16  D16  D16  D16  D16  D16  D16  D16  D16    J    J    J    J
+up -> up (0)            1     J    J    J  D16  D16  D16  D16  D16  D16  D16  D16  D16  D16    J    J    J    J
+up -> up+right (45)     0     J    J    J  D15  D15  D15  D15  D15  D15  D15  D15  D15  D15    J    J    J    J
+up -> up+right (45)     1     J    J    J  D15  D15  D15  D15  D15  D15  D15  D15  D15  D15    J    J    J    J
+up -> right (90)        0     J    J    J  D15  D15  D15  D15  D15  D15  D15  D15  D15  D15    J    J    J    J
+up -> right (90)        1     J    J    J  D15  D15  D15  D15  D15  D15  D15  D15  D15  D15    J    J    J    J
+up -> down (180)        0     J    J    J  D15  D15  D15  D15  D16  D16  D16  D16  D16  D16  D16    J    J    J
+up -> down (180)        1     J    J    J  D15  D15  D15  D15  D16  D16  D16  D16  D16  D16  D16    J    J    J

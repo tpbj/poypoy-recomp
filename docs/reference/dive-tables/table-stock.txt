@@ -1,0 +1,17 @@
+# stock  character id 0  (J = plain jump, Dnn = dive state nn, - = nothing)
+# offset = guest frames from the direction press to the jump press (negative = jump first)
+facing -> press        par   -6   -5   -4   -3   -2   -1    0    1    2    3    4    5    6
+up -> up (0)            0     J    J    J    J    J    J    J    J    J    J    J    J    J
+up -> up (0)            1     J    J    J    J    J    J    J    J    J    J    J    J    J
+up -> up+right (45)     0     J    J    J    J    J    J  D15  D15  D15  D15    J    J    J
+up -> up+right (45)     1     J    J    J    J    J  D15  D15  D15  D15    J    J    J    J
+up -> right (90)        0     J    J    J    J    J    J  D15  D15  D15  D15  D15  D15  D15
+up -> right (90)        1     J    J    J    J    J  D15  D15  D15  D15  D15  D15  D15  D15
+up -> down+right (135)  0     J    J    J    J    J    J  D15  D15  D15  D15  D15  D15  D15
+up -> down+right (135)  1     J    J    J    J    J  D15  D15  D15  D15  D15  D15  D15  D15
+up -> down (180)        0     J    J    J    J    J    J  D15  D15  D16  D16  D16  D16  D16
+up -> down (180)        1     J    J    J    J    J  D15  D15  D16  D16  D16  D16  D16  D16
+left -> right (180)     0     J    J    J    J    J    J  D15  D15  D16  D16  D16  D16  D16
+left -> right (180)     1     J    J    J    J    J  D15  D15  D16  D16  D16  D16  D16  D16
+right -> down (90)      0     J    J    J    J    J    J  D15  D15  D15  D15  D15  D15  D15
+right -> down (90)      1     J    J    J    J    J  D15  D15  D15  D15  D15  D15  D15  D15

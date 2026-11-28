@@ -1,0 +1,46 @@
+# Shared optimized release builder; run scripts/package_release.sh --channel public.
+# Requires the title disc for generation and fresh private boot training.
+schema = 1
+
+[product]
+name = "poypoy"
+display_name = "Poy Poy"
+exe_name = "PoyPoy_Recompiled"
+version_file = "VERSION"
+# Shipped config: game.toml WITHOUT the developer's absolute disc path
+# (game.toml carries disc = "/home/<user>/..."; that line must not reach players).
+# Keep packaging/release/game.toml in step with game.toml:
+#   grep -v '^disc = ' game.toml > packaging/release/game.toml
+player_game_toml = "packaging/release/game.toml"
+
+[build]
+cmake_args = ["-DPSX_SDL_BACKEND=SDL3", "-DPSX_PGXP_VARIANT=OFF"]
+# Boot training runs windowless (software renderer, no SDL window, no audio),
+# so a release can be cut over SSH / unattended. Without this line the
+# packager starts the game with --hidden-window, which needs a desktop session.
+pgo_train_headless = true
+# Selective PGO defaults on for supported native GNU/Ninja toolchains. Do not
+# add per-title profile paths or reuse another build's training data.
+
+[aot]
+mode = "none"
+# Add a reviewed title AOT profile when one exists; the generic scaffold does
+# not invent title-specific overlay coverage.
+
+[overlay_toolchain]
+ship = true
+
+[payload]
+start_here = "packaging/release/START_HERE.txt"
+# Players get a player README, not the developer README of the repository.
+files = [{ from = "packaging/release/README_PLAYERS.md", to = "README.md" }]
+# The start screen's "Complete game (100%)" save is not listed here: the release
+# tool refuses save files (.mcd ...) in a package, so CMakeLists.txt compiles
+# completion/06-complete.mcd into the executable instead.
+
+[linux]
+app_run = "packaging/linux/AppRun"
+desktop_file = "packaging/linux/poypoy.desktop"
+icon = "assets/psxrecomp.png"
+payload_dir = "poypoy"
+env_prefix = "POYPOYRECOMP"

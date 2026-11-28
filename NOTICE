@@ -1,0 +1,61 @@
+Poy Poy native port: what the licence in this repository covers
+================================================================
+
+The MIT licence in the file LICENSE (Copyright (c) 2026 tpbj) covers this
+project's OWN work, and nothing else:
+
+  - tools/            debug client, drivers, symbol sync, option switches, and
+                      the test suites under tools/test/
+  - scripts/          build, packaging and publish-export scripts written for
+                      this project
+  - launcher/         the Poy Poy side of the start screen
+  - mods/             the optional game changes (plugin source and manifest)
+  - bot/              the automated player
+  - docs/, README.md, AGENTS.md, STATUS.md, generated/README.md,
+    completion/*.md and completion/scripts/   documentation and run scripts
+  - config/, packaging/ texts and installer script, and the project's own
+    changes to the build files
+
+It does NOT cover, and grants no rights in:
+
+  1. The frameworks in the submodules, which keep their own licences:
+
+       psxrecomp/   PSXRecomp, by Matthew Stanley and contributors
+                    (upstream https://github.com/mstan/psxrecomp).
+                    PolyForm Noncommercial License 1.0.0 with additional
+                    permissions (psxrecomp/LICENSE, psxrecomp/PERMISSIONS.md).
+                    Anything built with it, including this port and its
+                    packages, may only be used and distributed
+                    noncommercially and free of charge. The licence permits
+                    copies and changed versions for noncommercial purposes,
+                    which is what the fork this repository points at is; the
+                    fork keeps the licence and permission files unchanged.
+
+       recomp-ui/   by Matthew Stanley and contributors (upstream
+                    https://github.com/RetroPortingToolKit/recomp-ui).
+                    MIT (recomp-ui/LICENSE).
+
+     The same licences apply to the changes this project made to them on
+     the `poypoy` branches of its forks, to files the PSXRecomp project
+     generator stamped into this repository from its templates
+     (CMakeLists.txt, codegen_setup.c/.h, game_options.toml,
+     packaging/linux/AppRun, packaging/release.toml,
+     scripts/package_release.sh, scripts/package_prebuilt_release.sh,
+     docs/ci/release.yml.proposal, assets/psxrecomp.*), and to the software
+     the frameworks bundle or fetch at build time, each under its own
+     licence: OpenBIOS (MIT, PCSX-Redux project), SDL3 (zlib licence),
+     Dear ImGui (MIT), TinyCC (LGPL), and the others listed in the
+     `licenses` folder of every package.
+
+  2. The game. Poy Poy is (c) 1997 Konami. The translated game code in
+     generated/ and everything else derived from the game stay the property
+     of Konami: the function entry points and names that describe its code
+     (seeds/, symbols.toml, psx_symbols.h), the addresses and data layouts
+     recorded in docs/ and bot/, the data inside the save files under
+     completion/, screenshots of the game in docs/images/ and
+     completion/shots/, and the game data itself, which is not in this
+     repository at all. Nobody receives a right to the game from this
+     project.
+
+This project is not affiliated with or endorsed by Konami or Sony Interactive
+Entertainment. "PlayStation" is a trademark of Sony Interactive Entertainment.

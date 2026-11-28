@@ -1,0 +1,8 @@
+[submodule "psxrecomp"]
+	path = psxrecomp
+	url = https://github.com/tpbj/psxrecomp.git
+	branch = poypoy
+[submodule "recomp-ui"]
+	path = recomp-ui
+	url = https://github.com/tpbj/recomp-ui.git
+	branch = poypoy

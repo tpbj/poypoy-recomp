@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Poy Poy
+Comment=Poy Poy (Konami, 1997) as a PC game
+Exec=PoyPoy_Recompiled
+Icon=poypoy
+Categories=Game;
+Terminal=false
+Actions=StartScreen;
+
+[Desktop Action StartScreen]
+Name=Start screen (saves, controls, settings)
+Exec=PoyPoy_Recompiled --launcher

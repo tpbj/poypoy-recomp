@@ -1,0 +1,92 @@
+format_version = 10
+id = "poypoy.revival"
+version = "1.0.0"
+name = "Poy Poy Revival"
+author = "poypoy-recomp"
+description = "Optional gameplay changes on top of the unchanged game: a throw-charge bar, selectable button layouts and an easier dive. Everything is off by default."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00486"
+
+# --- Throw charge bar ------------------------------------------------------
+[[feature]]
+id = "charge-indicator"
+name = "Throw charge bar"
+description = "While you hold the throw button, a bar above your player panel fills up. Empty = short throw, full (blinking) = longest throw. Takes effect when you launch the game."
+group = "Gameplay"
+default_enabled = false
+
+[[option]]
+feature = "charge-indicator"
+id = "players"
+label = "Show the bar for"
+type = "choice"
+default = "humans"
+
+[[option.choice]]
+value = "humans"
+label = "Human players only"
+
+[[option.choice]]
+value = "all"
+label = "All players (also computer players)"
+
+[[plugin]]
+feature = "charge-indicator"
+id = "poypoy.revival.charge"
+
+# --- Button layout ---------------------------------------------------------
+[[feature]]
+id = "button-layout"
+name = "Button layout"
+description = "Chooses which buttons do what for human players. Computer players are not affected. Takes effect at the next match after launching the game."
+group = "Gameplay"
+default_enabled = false
+
+[[option]]
+feature = "button-layout"
+id = "preset"
+label = "Layout"
+type = "choice"
+default = "stock"
+
+[[option.choice]]
+value = "stock"
+label = "Stock (original controls)"
+
+[[option.choice]]
+value = "revival"
+label = "Revival: Cross grab/throw, Circle back throw, Triangle jump, Square slam, R1 special"
+
+[[plugin]]
+feature = "button-layout"
+id = "poypoy.revival.buttons"
+
+# --- Easier dive -----------------------------------------------------------
+[[feature]]
+id = "easier-dive"
+name = "Easier dive"
+description = "Widens the timing of the dive (jump + a direction) for human players: the jump may come a little after OR a little before the direction, and it also works for the direction you already face. Holding a direction and jumping is still a normal jump. Takes effect when you launch the game."
+group = "Gameplay"
+default_enabled = false
+
+[[option]]
+feature = "easier-dive"
+id = "window"
+label = "Timing window"
+type = "choice"
+default = "mild"
+
+[[option.choice]]
+value = "mild"
+label = "Mild: jump up to 0.10 s after or 0.07 s before the direction"
+
+[[option.choice]]
+value = "generous"
+label = "Generous: jump up to 0.20 s after or 0.10 s before the direction"
+
+[[plugin]]
+feature = "easier-dive"
+id = "poypoy.revival.dive"

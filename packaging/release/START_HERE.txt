@@ -1,0 +1,17 @@
+Poy Poy @VERSION@
+
+Start the game: "Poy Poy" in the Start menu (Windows installer), the file
+PoyPoy_Recompiled.exe (Windows portable folder), or the AppImage file (Linux).
+
+The game data file is not included in this download. It is one file,
+poypoy.chd, made from your own copy of Poy Poy (USA). If the game says
+"Game data is missing", press "Open that folder", put the file there and
+press "Try again". That is needed once.
+
+The game starts in fullscreen. Esc opens the pause menu (Resume, Fullscreen,
+Volume, Start screen, Quit game). F11 switches fullscreen on and off.
+
+Saves, controls and settings are on the start screen. Your saves are plain
+files; "Open saves folder" shows them. Updating the game keeps them.
+
+More: README.md in this folder.

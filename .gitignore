@@ -1,0 +1,74 @@
+# What must never be committed: build output, built packages, game data,
+# saves, and files that belong to one machine or one player.
+
+# Build output
+/build/
+/build-*/
+/out/
+/.cache/
+/analysis/
+
+# Built packages (scripts/package_*.sh write to --out, by default <source>/dist/)
+/release-stage/
+/dist/
+*.zip
+*.exe
+*.AppImage
+*.sha256
+README-PRIVATE.txt
+PRIVATE-COPY.txt
+
+# Game data: never commit it, in any format
+/disc/
+/gamedata/
+/bios/
+/isos/
+/prepared_disc/
+*.bin
+*.cue
+*.iso
+*.img
+*.sub
+*.ccd
+*.chd
+*.car
+SCPH*.BIN
+
+# Saves. The only save files in git are the ones under completion/ (the
+# complete save and its checkpoints), added on purpose.
+/saves/
+*.mcd
+*.mcr
+*.sav
+!/completion/*.mcd
+
+# One machine's or one player's settings
+/local-env.sh
+settings.toml
+bios.cfg
+disc.cfg
+rom.cfg
+.settings/
+
+# Files the program writes while running
+psx_crash.txt
+psx_last_run_report.json
+psx_screenshot.bmp
+psx_freeze_heartbeat.json
+.psxrecomp_last_generate
+.psxrecomp_write_probe
+starvation_dump.jsonl
+/*.json
+/*.bmp
+/*.png
+
+# Editors, caches, logs
+.vs/
+.vscode/
+*.user
+*.log
+.DS_Store
+__pycache__/
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
